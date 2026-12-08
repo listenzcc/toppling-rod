@@ -12,9 +12,9 @@ s = np.linspace(0, l, 200001)
 
 def calc(beta):
     rho = 1 + beta * s / l
-    m = np.trapz(rho, s)
-    a = np.trapz(s * rho, s) / m
-    I_O = np.trapz(s**2 * rho, s)
+    m = np.trapezoid(rho, s)
+    a = np.trapezoid(s * rho, s) / m
+    I_O = np.trapezoid(s**2 * rho, s)
     k2 = I_O / m - a**2
     ratio = k2 / a**2
     if ratio > 1 / 3 + 1e-9:
@@ -31,9 +31,9 @@ for beta in [-0.9, -0.5, 0.0, 0.5, 1.0, 2.0, 5.0, 20.0, 100.0]:
     r = calc(beta)
     if r is None:
         rho = 1 + beta * s / l
-        m = np.trapz(rho, s)
-        a = np.trapz(s * rho, s) / m
-        k2 = np.trapz(s**2 * rho, s) / m - a**2
+        m = np.trapezoid(rho, s)
+        a = np.trapezoid(s * rho, s) / m
+        k2 = np.trapezoid(s**2 * rho, s) / m - a**2
         print(f"{beta:>7.1f} {a:>8.4f} {k2/a**2:>8.4f} {'不脱离':>10} {'---':>11} {'---':>8}")
     else:
         print(
